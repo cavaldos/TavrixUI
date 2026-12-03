@@ -1,0 +1,4 @@
+/* The upstream Icon Button is a single self-contained file: its styles are
+   injected from index.tsx via React's hoisted
+   <style href="ui-icon-button" precedence="default">. This sibling file exists
+   only for the local registry route, which expects an index.css per item. */

@@ -1,0 +1,4 @@
+/* The upstream OTP Input is a single self-contained file: its styles and the
+   focus/shake/verified animation live in index.tsx via React's hoisted
+   <style href="ui-otp-input-clean" precedence="default">. This sibling file
+   exists only for the local registry route, which expects an index.css. */

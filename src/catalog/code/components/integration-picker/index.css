@@ -1,0 +1,5 @@
+/* Integration Picker ships as a single self-contained file, Clean style: the
+   component and all of its CSS (including the dark theme and animations) live
+   in index.tsx via React's hoisted <style href="ui-integration-picker-clean"
+   precedence="default">. This sibling file exists only so the local registry
+   route /r/[file] finds a stylePath for every catalog item. */
