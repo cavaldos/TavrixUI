@@ -1,0 +1,4 @@
+/* The upstream Hover Card is a single self-contained file: its styles and the
+   open/close animations are injected from index.tsx via React's hoisted
+   <style href="ui-hover-card" precedence="default">. This sibling file exists
+   only for the local registry route, which expects an index.css per item. */

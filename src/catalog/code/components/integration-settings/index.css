@@ -1,0 +1,5 @@
+/* Integration Settings ships as a single self-contained file, Clean style:
+   the component and its CSS (dark theme, transitions and keyframes) live in
+   index.tsx via React's hoisted <style href="ui-integration-settings-clean"
+   precedence="default">. This sibling file exists only so the local registry
+   route /r/[file] finds a stylePath for every catalog item. */
