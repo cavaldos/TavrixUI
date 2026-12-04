@@ -51,9 +51,9 @@ export default function DocsPage() {
           <p className="max-w-[72ch]">Open the <Link href="/components" className={textLink}>library</Link> to browse components, screens, blocks, illustrations, and motion effects. Try <Link href={example} className={textLink}>Badge</Link> to see how an item page works:</p>
           <ol className="mt-3 list-decimal space-y-1 pl-5">
             <li><strong className="font-medium text-ink">Preview:</strong> interact with the component and try it in light and dark themes.</li>
-            <li><strong className="font-medium text-ink">Code:</strong> for Free items, read, copy, or download the TSX and Tailwind CSS files.</li>
+            <li><strong className="font-medium text-ink">Code:</strong> where available, read, copy, or download the TSX and Tailwind CSS files.</li>
           </ol>
-          <p className="mt-3 max-w-[72ch]">Only Free items are available through the registry. They include the <a href="/catalog/AFFECTUI-LICENSE.txt" className={textLink}>MIT license</a>.</p>
+          <p className="mt-3 max-w-[72ch]">The catalog is free to browse. Components packaged for shadcn are listed in the <a href="/r/registry.json" className={textLink}>public registry</a> and include the <a href="/catalog/AFFECTUI-LICENSE.txt" className={textLink}>MIT license</a>.</p>
         </section>
 
         <section id={guides[1].id} tabIndex={-1} aria-labelledby="installation-title" className={guideSection}>

@@ -37,4 +37,4 @@ for (const id of [catalog.find(({ access }) => access === "pro").id, "nonexisten
   assert.equal(status, 404, id);
 }
 
-console.log(`Verified ${free.length} installable Free items, styles, MIT notice, and 404s.`);
+console.log(`Verified ${free.length} installable registry items, styles, MIT notice, and 404s.`);

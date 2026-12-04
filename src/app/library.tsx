@@ -40,7 +40,7 @@ export function Library() {
       <div className={styles.heading}>
         <div>
           <h1>{view.bookmarked ? "Saved components" : "Components"}</h1>
-          <p>{catalog.length} React components, blocks and screens, from AI chat to data tables. Preview them live and install free items with shadcn.</p>
+          <p>{catalog.length} React components, blocks and screens, from AI chat to data tables. Browse for free, try live previews, and install available packages with shadcn.</p>
         </div>
         <label className={styles.sort}>
           <span className="sr-only">Sort catalog items</span>

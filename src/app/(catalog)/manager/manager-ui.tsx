@@ -66,7 +66,7 @@ export function ManagerUI({ items }: { items: CatalogItem[] }) {
         <div>
           <h1 className="text-[22px] leading-[1.25] font-medium tracking-[-.025em] sm:text-2xl">Component manager</h1>
           <p className="mt-2 max-w-2xl text-[13px] leading-6 text-muted">
-            Track implementation and review. Changing workflow status does not change a component’s Free or Pro access.
+            Track implementation and review. Changing workflow status does not publish an item to the registry.
           </p>
         </div>
         <Link href="/components" className={`${nav} w-auto shrink-0 bg-surface`}><Icon name="back" className="size-4 text-muted" /> Library</Link>
@@ -128,7 +128,7 @@ export function ManagerUI({ items }: { items: CatalogItem[] }) {
                 <li key={key} className="flex flex-wrap items-center gap-3 px-3 py-2.5 sm:flex-nowrap sm:gap-4">
                   <div className="min-w-0 flex-1">
                     <Link prefetch={false} href={`/${key}`} className={`truncate text-[13px] font-medium hover:text-accent ${focus}`}>{item.name}</Link>
-                    <p className="truncate text-[12px] text-muted">{item.access === "free" ? "Free" : "Pro"} · {key}</p>
+                    <p className="truncate text-[12px] text-muted">{item.access === "free" ? "In registry" : item.sourceFiles ? "Demo source" : "Catalog only"} · {key}</p>
                   </div>
                   <div role="group" className="flex flex-wrap items-center gap-1" aria-label={`Status for ${item.name}`}>
                     {statusOrder.map((option) => (

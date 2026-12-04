@@ -130,26 +130,19 @@ export function WaysIn() {
   );
 }
 
-export function AccessPlans({ freeCount, total }: { freeCount: number; total: number }) {
-  const [showFree, setShowFree] = useState(true);
-  const features = showFree ? [
-    `${freeCount} components in the public registry`, "Install with a single shadcn command", "React source and styles included", "Use the shadcn registry from your editor", "Keep the included MIT notice",
-  ] : [
-    "Browse the complete catalog and live previews", "Pro code is not part of the public registry", "Star the repository to follow new releases", "Support maintenance through GitHub Sponsors",
-  ];
+export function SupportCard() {
+  const features = ["Browse the full catalog and try live previews", "Install available packages with shadcn", "Copy React and CSS from items with a Code tab"];
   return (
     <div className={styles.plans}>
       <div className={styles.planCard}>
-        <div className={styles.tabs} role="group" aria-label="Catalog access">
-          <button type="button" aria-pressed={showFree} onClick={() => setShowFree(true)}>Free</button>
-          <button type="button" aria-pressed={!showFree} onClick={() => setShowFree(false)}>Sponsor</button>
-        </div>
-        <div className={styles.price}>{showFree ? "$0" : total}</div>
-        <p>{showFree ? "Free components · no account required" : "Items in the TavrixUI catalog"}</p>
-        {showFree ? <Link href="/components" className={`${styles.button} ${styles.primary}`}>Browse components</Link> : <a href="https://github.com/sponsors/cavaldos" className={`${styles.button} ${styles.primary}`}>Sponsor on GitHub</a>}
-        {!showFree && <p>Also on <a href="https://ko-fi.com/cavaldos">Ko-fi</a> or <a href="https://www.paypal.com/paypalme/nnkhanh29">PayPal</a>.</p>}
+        <div className={styles.price}>$0</div>
+        <p>No account required</p>
+        <Link href="/components" className={`${styles.button} ${styles.primary}`}>Browse components</Link>
       </div>
-      <div className={styles.planDetails}><p>{showFree ? "Included with Free" : "About the catalog"}</p><ul>{features.map((feature) => <li key={feature}><Icon name="check" />{feature}</li>)}</ul></div>
+      <div className={styles.planDetails}>
+        <ul>{features.map((feature) => <li key={feature}><Icon name="check" />{feature}</li>)}</ul>
+        <p>Support us on <a href="https://github.com/sponsors/cavaldos">GitHub</a>, <a href="https://ko-fi.com/cavaldos">Ko-fi</a> or <a href="https://www.paypal.com/paypalme/nnkhanh29">PayPal</a>.</p>
+      </div>
     </div>
   );
 }

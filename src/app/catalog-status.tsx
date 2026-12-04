@@ -43,5 +43,5 @@ export const statusStyle = {
   waiting: { label: "Waiting", description: "Not implemented yet", className: "border-line bg-surface text-muted" },
   pending: { label: "Pending", description: "An agent is implementing it", className: "border-amber-500/25 bg-surface text-[color:light-dark(var(--color-amber-700),var(--color-amber-300))]" },
   ready: { label: "Ready", description: "Implemented and awaiting review", className: "border-emerald-500/25 bg-surface text-[color:light-dark(var(--color-emerald-700),var(--color-emerald-300))]" },
-  done: { label: "Free", description: "Reviewed and ready to use", className: "border-accent/25 bg-accent/10 text-accent" },
+  done: { label: "Reviewed", description: "Reviewed and ready to use", className: "border-accent/25 bg-accent/10 text-accent" },
 } as const;

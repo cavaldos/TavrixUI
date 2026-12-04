@@ -151,7 +151,6 @@ export const demoDescription = (item: CatalogItem) => demoDescriptions[itemKey(i
 export const isReady = (item: CatalogItem) => Boolean(item.stylePath || demoDescription(item));
 export const catalog: CatalogItem[] = manifest as CatalogItem[];
 export const readyCount = catalog.filter(isReady).length;
-export const freeCount = catalog.filter((item) => item.access === "free").length;
 
 // One canonical order shared by the sidebar, the library and the manager.
 export const sortedCatalog = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "en"));

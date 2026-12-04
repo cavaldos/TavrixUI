@@ -20,7 +20,7 @@ export default function Image() {
         <div style={{ fontSize: 88, letterSpacing: -4 }}>UI for AI agents</div>
         <div style={{ marginTop: 22, fontSize: 30, color: "#9a9a9c" }}>Free React components for AI products.</div>
       </div>
-      <div style={{ display: "flex", marginTop: "auto", fontSize: 24, color: "#c9affd" }}>268 pieces · 75 free · Copy it, own it, ship it.</div>
+      <div style={{ display: "flex", marginTop: "auto", fontSize: 24, color: "#c9affd" }}>Free for everyone · No account required</div>
     </div>,
     size,
   );

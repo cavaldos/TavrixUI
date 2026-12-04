@@ -56,8 +56,6 @@ check "document.querySelectorAll('main article').length === 79 && [...document.q
 click "Waiting 189"
 check "document.querySelectorAll('main article').length === 189 && [...document.querySelectorAll('main article')].every(card => card.innerText.split('\\n').includes('Waiting'))"
 check "!document.querySelector('main article button[aria-haspopup=dialog]')"
-click "Free 75"
-check "document.querySelectorAll('main article').length === 75"
 browser fill 'input[type="search"]' "Badge"
 check "document.querySelector('main [role=status]').textContent === '1 item'"
 click "View code for Badge"
@@ -83,8 +81,8 @@ check "(() => {
   const badge = sidebar.querySelector('a[href=\"/components/badge\"] span[title]');
   const buttons = [...document.querySelectorAll('[aria-label=\"Status for Badge\"] button')];
   return dev
-    ? buttons.map(button => button.textContent.trim()).join(',') === 'Waiting,Pending,Ready,Free' && buttons.filter(button => button.getAttribute('aria-pressed') === 'true')[0]?.textContent.trim() === badge?.textContent.trim()
-    : ['Waiting', 'Pending', 'Ready', 'Free'].includes(badge?.textContent.trim()) && buttons.length === 0;
+    ? buttons.map(button => button.textContent.trim()).join(',') === 'Waiting,Pending,Ready,Reviewed' && buttons.filter(button => button.getAttribute('aria-pressed') === 'true')[0]?.textContent.trim() === badge?.textContent.trim()
+    : ['Waiting', 'Pending', 'Ready', 'Reviewed'].includes(badge?.textContent.trim()) && buttons.length === 0;
 })()"
 browser reload
 browser wait --fn "[...document.querySelectorAll('main button[aria-pressed=true]')].some(button => button.textContent.trim() === 'Save')"

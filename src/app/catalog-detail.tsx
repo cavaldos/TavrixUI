@@ -88,7 +88,7 @@ function CatalogDocs({ item }: { item: CatalogItem }) {
       {docs.usage ? (
         <section className={docSection}>
           <h2 className={docHeading}>Usage</h2>
-          <pre className="catalog-code mt-3 overflow-auto bg-raised p-4 font-mono text-xs leading-relaxed"><code><Suspense fallback={docs.usage}><HighlightedUsage source={docs.usage} path="usage.tsx" /></Suspense></code></pre>
+          <pre className="catalog-code mt-3 overflow-auto rounded-xl bg-raised p-4 font-mono text-xs leading-relaxed"><code><Suspense fallback={docs.usage}><HighlightedUsage source={docs.usage} path="usage.tsx" /></Suspense></code></pre>
         </section>
       ) : null}
       {docs.props?.length ? <DocProps props={docs.props} /> : null}

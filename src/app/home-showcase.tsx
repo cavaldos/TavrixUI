@@ -35,7 +35,7 @@ export function HomeShowcase() {
       <div className={styles.gallery} aria-label={`${groups[group][0]} previews`}>
         {resolveItems(ids).map((item) => <Link key={itemKey(item)} prefetch={false} className={styles.tile} href={`/${itemKey(item)}`}>
           <CatalogPreview item={item} thumbnail />
-          <span className={styles.tileLabel}>{item.name} <small>{item.access === "free" ? "Free" : "Pro"}</small></span>
+          <span className={styles.tileLabel}>{item.name}</span>
         </Link>)}
       </div>
       <div className={styles.actions}><Link href="/components" className={`${styles.button} ${styles.secondary}`}>Browse all {catalog.length} items <Icon name="arrow" /></Link></div>

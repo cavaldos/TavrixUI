@@ -271,7 +271,7 @@ export function CatalogShell({ children }: { children: ReactNode }) {
             <ThemeSwitch />
             <button type="button" onClick={() => fundingDialog.current?.showModal()} className={`inline-flex min-h-7 cursor-pointer items-center gap-1.5 rounded-full bg-raised px-2.5 text-[13px] hover:bg-line ${focus}`}><Icon name="heart" className="size-3.5 text-accent" /> GitHub</button>
             <a href="https://github.com/cavaldos/TavrixUI" className={`inline-flex min-h-7 items-center gap-1.5 rounded-full bg-raised px-2.5 text-[13px] hover:bg-line ${focus}`}><Icon name="github" className="size-3.5" /> <span className="hidden sm:inline">GitHub</span>{stars !== null && <span className="tabular-nums">{stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : stars}</span>}<span className="sr-only sm:hidden">TavrixUI on GitHub</span></a>
-            <Link href="/components" onClick={() => goToView({ ...defaultView, access: "free" })} className={`inline-flex min-h-7 items-center gap-1 rounded-full border border-accent/25 bg-accent/12 px-2.5 text-xs text-accent hover:bg-accent/20 ${focus}`}><Icon name="bolt" className="size-3 fill-current" /> Free library</Link>
+            <Link href="/components" onClick={() => goToView({ ...defaultView, access: "free" })} className={`inline-flex min-h-7 items-center gap-1 rounded-full border border-accent/25 bg-accent/12 px-2.5 text-xs text-accent hover:bg-accent/20 ${focus}`}><Icon name="bolt" className="size-3 fill-current" /> Registry items</Link>
             <a href="/catalog/AFFECTUI-LICENSE.txt" className={`inline-flex min-h-7 items-center rounded-full bg-raised px-2.5 text-xs hover:bg-line ${focus}`}>MIT<span className="hidden sm:inline">&nbsp;license</span></a>
           </header>}
           {children}
