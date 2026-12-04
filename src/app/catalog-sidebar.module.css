@@ -1,0 +1,91 @@
+.search {
+  display: flex;
+  min-height: 32px;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-inline: 2px;
+  padding: 0 8px 0 12px;
+  border-radius: 999px;
+  background: var(--home-card);
+  color: var(--home-muted);
+}
+.search:focus-within { outline: 2px solid var(--home-focus); }
+.search > input {
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  outline: none;
+  font-size: 13px;
+  color: var(--home-ink);
+}
+.search > input:focus-visible { outline: none; }
+.search > input::placeholder { color: var(--home-muted); }
+.search kbd {
+  display: grid;
+  flex: none;
+  min-width: 20px;
+  min-height: 20px;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--home-raised);
+  font-size: 11px;
+}
+
+.navigation, .rows, .items, .filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+.navigation { gap: 16px; }
+.group > summary, .section > summary { list-style: none; }
+.group > summary::-webkit-details-marker, .section > summary::-webkit-details-marker { display: none; }
+.group > summary {
+  display: flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: var(--home-muted);
+  font-size: 12px;
+}
+.group > summary:hover { color: var(--home-ink); }
+.group > summary svg, .section > summary > svg:last-child { width: 14px; height: 14px; flex: none; }
+.group[open] > summary svg, .section[open] > summary > svg:last-child { rotate: 90deg; }
+.rows, .items { margin-top: 2px; }
+.items { margin-left: 19px; padding-left: 8px; border-left: 1px solid var(--home-line); }
+.items .row {
+  justify-content: space-between;
+  padding-block: 4px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+.row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: var(--home-muted);
+  font-size: 13px;
+  text-align: left;
+}
+.row:hover { background: var(--home-card); color: var(--home-ink); }
+.row[aria-pressed="true"], .row[aria-current], .row[data-selected] { background: var(--home-hover); color: var(--home-ink); }
+.row svg { flex: none; }
+.count {
+  flex: none;
+  min-width: 20px;
+  margin-left: auto;
+  padding-inline: 5px;
+  border-radius: 999px;
+  background: var(--home-raised);
+  font-size: 11px;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

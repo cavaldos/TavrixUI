@@ -2,99 +2,84 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { catalog, isReady, itemKey, sections, type CatalogItem, type CatalogSection } from "./catalog";
+import { catalog, itemKey } from "./catalog";
 import { CatalogPreview } from "./catalog-preview";
 import { Icon } from "./icons";
+import styles from "./(site)/home.module.css";
 
-const tab = "flex min-h-8 cursor-pointer items-center rounded-full px-3 text-[13px] text-muted hover:text-ink motion-safe:transition-colors aria-selected:bg-surface aria-selected:text-ink focus-visible:outline-2 focus-visible:outline-accent";
+const byKey = new Map(catalog.map((item) => [itemKey(item), item]));
+const groups = [
+  ["AI agents", "agent-monitor", "agent-graph", "agent-timing", "integration-settings", "agent-fleet", "cost-waterfall", "agent-tree", "agent-workbench"],
+  ["AI chat", "chat-composer", "ai-answer", "thinking-state", "writing-assistant", "model-picker", "message-actions", "cited-answer", "tool-call-card"],
+  ["Charts", "metering-chart", "breakdown-chart", "cost-waterfall", "latency-range", "agent-time-split", "agent-timing"],
+  ["Data", "data-table", "tree-view", "decision-table", "agent-finder", "diff-timeline", "context-map"],
+  ["Inputs", "text-field", "text-area", "date-picker", "dropzone", "form-field", "tag-input", "number-input", "time-picker"],
+  ["Choice", "checkbox", "combobox", "segmented-control", "select", "rating", "switch", "toggle-group", "dropdown-menu"],
+  ["Commerce", "blocks/invoice-credit", "billing-schedule", "blocks/revenue-chat", "blocks/kpi-board"],
+  ["Finance", "billing-schedule", "cost-waterfall", "blocks/metrics-dashboard", "blocks/invoice-credit"],
+  ["Effects", "motion/gradient-floor", "motion/gradient-text", "motion/grid-background", "motion/tilt-card", "motion/shimmer-loader", "motion/text-reveal", "motion/blur-crossfade", "motion/number-ticker"],
+] as const;
 
-function itemsFor(section: CatalogSection) {
-  const entries = catalog.filter((item) => item.section === section);
-  return (entries.filter(isReady).length ? entries.filter(isReady) : entries).slice(0, 6);
-}
-
-function ItemCard({ item }: { item: CatalogItem }) {
-  return (
-    <div className="group block rounded-[14px] border border-line bg-surface p-2.5 motion-safe:transition-colors hover:border-muted">
-      <div className="relative">
-        <CatalogPreview item={item} thumbnail />
-        <span className={`absolute top-2 right-2 rounded-full px-2 py-0.5 text-[10px] font-medium ${item.access === "free" ? "bg-surface text-muted" : "bg-accent/15 text-accent"}`}>
-          {item.access === "free" ? "Free" : "Sponsor"}
-        </span>
-      </div>
-      <div className="flex items-center justify-between gap-2 px-1 pt-3">
-        <h3 className="truncate text-[13px] font-medium"><Link href={`/${itemKey(item)}`} className="rounded hover:text-accent focus-visible:outline-2 focus-visible:outline-accent">{item.name}</Link></h3>
-        <Icon name="diagonal" className="size-3.5 shrink-0 text-muted motion-safe:transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-      </div>
-      <p className="line-clamp-2 px-1 pb-1 pt-0.5 text-xs leading-5 text-muted">{item.description ?? "A ready-to-copy piece for your AI product."}</p>
-    </div>
-  );
+function resolveItems(ids: readonly string[]) {
+  return ids.flatMap((id) => byKey.get(id.includes("/") ? id : `components/${id}`) ?? []);
 }
 
 export function HomeShowcase() {
-  const [section, setSection] = useState<CatalogSection>("components");
-
+  const [group, setGroup] = useState(0);
+  const [, ...ids] = groups[group];
   return (
     <>
-      <div role="tablist" aria-label="Catalog sections" className="mt-9 flex flex-wrap justify-center gap-1 border-b border-line pb-3">
-        {sections.map(({ id, name }) => (
-          <button key={id} type="button" role="tab" id={`home-tab-${id}`} aria-selected={section === id} aria-controls="home-panel" onClick={() => setSection(id)} className={tab}>
-            {name}
-          </button>
-        ))}
+      <div className={styles.tabRow}><div role="group" aria-label="Component categories" className={styles.tabs}>
+        {groups.map(([name], index) => <button key={name} type="button" aria-pressed={group === index} onClick={() => setGroup(index)}>{name}</button>)}
+      </div></div>
+      <div className={styles.gallery} aria-label={`${groups[group][0]} previews`}>
+        {resolveItems(ids).map((item) => <Link key={itemKey(item)} prefetch={false} className={styles.tile} href={`/${itemKey(item)}`}>
+          <CatalogPreview item={item} thumbnail />
+          <span className={styles.tileLabel}>{item.name} <small>{item.access === "free" ? "Free" : "Pro"}</small></span>
+        </Link>)}
       </div>
-      <div role="tabpanel" id="home-panel" aria-labelledby={`home-tab-${section}`} className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {itemsFor(section).map((item) => <ItemCard key={itemKey(item)} item={item} />)}
-      </div>
-      <div className="mt-10 text-center">
-        <Link href="/components" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-raised px-4 text-[13px] font-medium hover:bg-line focus-visible:outline-2 focus-visible:outline-accent">
-          Explore all components <Icon name="arrow" className="size-4" />
-        </Link>
-      </div>
+      <div className={styles.actions}><Link href="/components" className={`${styles.button} ${styles.secondary}`}>Browse all {catalog.length} items <Icon name="arrow" /></Link></div>
     </>
   );
 }
 
-const screenViews = [
-  { name: "AI Chat / Start", title: "Good evening! What’s next on your list?", hint: "Help me brainstorm ideas for the launch", rows: ["New chat", "Folders", "Integrations"] },
-  { name: "Integrations", title: "Connect your workspace", hint: "Search 120+ apps to connect", rows: ["Connected apps", "Available apps", "Requests"] },
-  { name: "CRM", title: "Your pipeline, at a glance", hint: "Summarize this week’s deals", rows: ["Deals", "Contacts", "Tasks"] },
-  { name: "Analytics", title: "What changed this week?", hint: "Compare the last 30 days", rows: ["Overview", "Reports", "Cohorts"] },
-  { name: "AI Chat / Agents", title: "Your agents are working", hint: "Ask about the current run", rows: ["Agent Hub", "Runs", "Approvals"] },
-];
+const mosaic = [
+  ["agent-monitor", "tool-call-card"],
+  ["illustrations/world-map", "breakdown-chart"],
+  ["metering-chart", "agent-time-split"],
+  ["reaction-bar", "palette", "badge"],
+  ["chat-composer", "agent-fleet"],
+] as const;
+
+export function HeroMosaic() {
+  return <div className={styles.mosaic} aria-hidden="true" inert>
+    <div className={styles.mosaicGrid}>
+      {mosaic.map((column) => <div className={styles.mosaicColumn} key={column[0]}>
+        {column.map((id) => {
+          if (id === "palette") return <div className={styles.paletteArt} key={id}><div /><div /><span>#2347D6</span><span>100%</span></div>;
+          const [item] = resolveItems([id]);
+          return item && <CatalogPreview item={item} key={id} thumbnail />;
+        })}
+      </div>)}
+    </div>
+  </div>;
+}
+
+const screens = [
+  ["AI assistant", "assistant-home"], ["Agents", "agent-orchestration"], ["CRM", "crm"], ["Analytics", "analytics"], ["Commerce", "ai-chat-revenue"],
+] as const;
 
 export function ScreenShowcase() {
   const [index, setIndex] = useState(0);
-  const view = screenViews[index];
-
+  const screen = screens[index];
+  const item = byKey.get(`screens/${screen[1]}`);
   return (
     <>
-      <div role="tablist" aria-label="Screen examples" className="mt-8 flex flex-wrap items-center justify-center gap-1 border-b border-line pb-3">
-        {screenViews.map(({ name }, i) => (
-          <button key={name} type="button" role="tab" id={`screen-tab-${i}`} aria-selected={index === i} aria-controls="screen-panel" onClick={() => setIndex(i)} className={tab}>
-            {name}
-          </button>
-        ))}
-      </div>
-      <div role="tabpanel" id="screen-panel" aria-labelledby={`screen-tab-${index}`} className="mx-auto mt-9 w-full max-w-5xl overflow-hidden rounded-[18px] border border-line bg-surface">
-        <div className="flex h-9 items-center gap-2 border-b border-line px-3 text-[11px] text-muted">
-          <span className="flex gap-1.5"><i className="size-2 rounded-full bg-line" /><i className="size-2 rounded-full bg-line" /><i className="size-2 rounded-full bg-line" /></span>
-          <span className="mx-auto rounded-md bg-raised px-8 py-0.5">app.acme.com/chat</span>
-        </div>
-        <div className="grid min-h-[330px] grid-cols-[9rem_minmax(0,1fr)] sm:grid-cols-[13rem_minmax(0,1fr)]">
-          <div className="border-r border-line p-3">
-            <div className="flex items-center gap-2 text-[12px] font-medium"><span className="grid size-5 place-items-center rounded bg-primary text-[10px] text-shell">A</span> Acme</div>
-            <div className="mt-4 rounded-md bg-raised px-2 py-1.5 text-[11px]">+ New chat</div>
-            <ul className="mt-5 space-y-3 text-[11px] text-muted">
-              {view.rows.map((row) => <li key={row}>{row}</li>)}
-            </ul>
-          </div>
-          <div className="flex flex-col items-center justify-center gap-4 px-5 py-12 text-center">
-            <p className="text-lg font-medium tracking-tight sm:text-2xl">{view.title}</p>
-            <div className="w-full max-w-md rounded-[10px] border border-line bg-canvas px-3 py-2.5 text-left text-[12px] text-muted">{view.hint}</div>
-          </div>
-        </div>
-      </div>
+      <div className={styles.tabRow}><div role="group" aria-label="App examples" className={styles.tabs}>
+        {screens.map(([name], i) => <button key={name} type="button" aria-pressed={index === i} onClick={() => setIndex(i)}>{name}</button>)}
+      </div></div>
+      {item && <div className={styles.screenPreview} aria-label={`${screen[0]} live preview`}><CatalogPreview key={item.id} item={item} /></div>}
+      {item && <div className={styles.actions}><Link href={`/${itemKey(item)}`} className={`${styles.button} ${styles.secondary}`}>View screen <Icon name="arrow" /></Link></div>}
     </>
   );
 }

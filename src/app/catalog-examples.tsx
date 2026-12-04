@@ -420,7 +420,6 @@ const examples: Record<string, ReactNode> = {
   "components/change-summary": <ChangeSummaryDemo />,
   "components/checkbox": <CheckboxDemo />,
   "components/code-block": <CodeBlockDemo />,
-  "components/color-picker": <ColorPickerDemo />,
   "components/comment-thread": <CommentThreadDemo />,
   "components/context-menu": <ContextMenuDemo />,
   "components/date-picker": <DatePickerDemo />,
@@ -563,5 +562,5 @@ function ClientContextDemo() {
 }
 
 export default function CatalogExample({ item, thumbnail }: { item: string; thumbnail?: boolean }) {
-  return <div data-example={item} className="grid w-full min-w-0 max-w-full grid-cols-1 place-items-center">{item === "components/agent-crew" ? <AgentCrew thumbnail={thumbnail} /> : item === "blocks/agent-gallery" ? <AgentGalleryDemo thumbnail={thumbnail} /> : item === "blocks/agent-overview" ? <AgentOverviewDemo thumbnail={thumbnail} /> : item === "blocks/invoice-credit" ? <InvoiceCreditDemo thumbnail={thumbnail} /> : item === "blocks/kpi-board" ? <KpiBoardDemo thumbnail={thumbnail} /> : examples[item] ?? "Preview unavailable."}</div>;
+  return <div data-example={item} className="grid w-full min-w-0 max-w-full grid-cols-1 place-items-center">{item === "components/color-picker" ? <ColorPickerDemo thumbnail={thumbnail} /> : item === "components/agent-crew" ? <AgentCrew thumbnail={thumbnail} /> : item === "blocks/agent-gallery" ? <AgentGalleryDemo thumbnail={thumbnail} /> : item === "blocks/agent-overview" ? <AgentOverviewDemo thumbnail={thumbnail} /> : item === "blocks/invoice-credit" ? <InvoiceCreditDemo thumbnail={thumbnail} /> : item === "blocks/kpi-board" ? <KpiBoardDemo thumbnail={thumbnail} /> : examples[item] ?? "Preview unavailable."}</div>;
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import ColorsPage from "../pages/colors";
 import FocusPage from "../pages/focus";
 import IconographyPage from "../pages/iconography";
@@ -33,7 +34,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: pages[slug as keyof typeof pages] ? `${slug[0].toUpperCase()}${slug.slice(1)} · Design System · TavrixUI` : "Not found" };
 }
 
-export default async function DesignSystemDetail({ params }: Props) {
+export default function DesignSystemDetail({ params }: Props) {
+  return (
+    <Suspense>
+      <DesignSystemContent params={params} />
+    </Suspense>
+  );
+}
+
+async function DesignSystemContent({ params }: Props) {
   const { slug } = await params;
   const Page = pages[slug as keyof typeof pages];
   if (!Page) notFound();

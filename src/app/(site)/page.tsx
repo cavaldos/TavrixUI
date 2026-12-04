@@ -1,174 +1,125 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ThemeSwitch } from "../catalog-theme";
-import { HomeShowcase, ScreenShowcase } from "../home-showcase";
-import { CompareSection, GitHubStars, HomeHero, McpSection, Testimonials, TrustStrip } from "../home-sections";
+import { catalog, freeCount, itemKey } from "../catalog";
+import { AccessPlans, HomeHeader, HomeTheme, InstallCommand, WaysIn } from "../home-sections";
+import { HeroMosaic, HomeShowcase, ScreenShowcase } from "../home-showcase";
 import { Icon } from "../icons";
+import styles from "./home.module.css";
 
 export const metadata: Metadata = {
-  title: "TavrixUI — Free React UI for AI products",
-  description: "Free React components, screens and blocks for AI products. One file each, no dependencies — copy them or let your agent add them.",
+  title: "TavrixUI — React components for AI agents",
+  description: "Browse live React components, blocks and app screens for AI agents. Install free components from the TavrixUI shadcn registry.",
 };
 
-const githubUrl = "https://github.com/cavaldos/TavrixUI";
-const button = "inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-4 text-[13px] font-medium focus-visible:outline-2 focus-visible:outline-accent";
-const sectionTitle = "mx-auto max-w-2xl text-center text-[28px] leading-[1.2] font-medium tracking-[-.035em] sm:text-[38px]";
-const sectionText = "mx-auto mt-4 max-w-xl text-center text-sm leading-6 text-muted sm:text-[15px]";
-
+const github = "https://github.com/cavaldos/TavrixUI";
 const faqs = [
-  ["What is TavrixUI?", "A catalog of hand-designed React components, screens, blocks, illustrations and motion effects for AI products. Every piece is a file you copy into your project and own from then on."],
-  ["Do I need Tailwind or another UI library?", "The local pieces use React and CSS variables. There is no animation library and no extra component dependency."],
-  ["How do I add a component?", "Open any item in the library, switch to the Code tab and copy the React and stylesheet files into the same folder of your app."],
-  ["Are the previews real React?", "Yes. Every ready preview is the actual local component running in the catalog, not a screenshot."],
-  ["Does it work in light and dark mode?", "Yes. Use the theme switch above; every piece follows the same color tokens in both themes, and motion respects reduced-motion settings."],
-  ["How can I support the project?", "Every item is free to copy and keep. If TavrixUI helps you, give it a star on GitHub."],
-  ["Can I use it in client projects?", "Yes. Everything is free for unlimited projects, for you and your clients."],
+  ["How do I add a component to my project?", "Open a free component’s page for its install command, or copy its React and CSS files. Follow the Installation guide to set up the registry first."],
+  ["What does the code need?", "Start with a React and TypeScript project. Check the component’s page for any specific requirements and keep its styles with the source."],
+  ["How do I use it with a coding agent?", "Configure the shadcn MCP server in your editor or give your agent the registry install command and describe where to use the component."],
+  ["Can I try the Pro previews?", "Yes. You can browse the complete catalog and interact with its ready previews. Pro items are not distributed through the public registry."],
+  ["Does it work in light and dark mode?", "Use the palette button to switch themes. The catalog and its previews follow your selection."],
+  ["Do I need an account?", "No account is needed to browse the library or install components from the public registry."],
+  ["Can I use free components for client work?", "Yes. Keep the MIT notice shipped with the free source files when you copy or redistribute them."],
+  ["How can I support the project?", "Star the repository, report an issue on GitHub, or support maintenance through GitHub Sponsors."],
 ];
 
+const highlights = [
+  ["Run status with checkpoints you can revisit.", "Agent Checkpoints", "components/agent-checkpoints", "agent"],
+  ["Queue work, assign owners and track what moves.", "Agent Tasks", "screens/agent-tasks", "grid"],
+  ["Keep the customer’s context beside their work.", "Client Context", "blocks/client-context", "layers"],
+  ["Let people decide exactly what an agent can do.", "Permission Request", "components/permission-request", "check"],
+  ["Show an answer with its sources still attached.", "Cited Answer", "components/cited-answer", "chat"],
+  ["Give an agent a place to start a conversation.", "Assistant Home", "screens/assistant-home", "screen"],
+  ["Trace the cost and timing of an agent’s run.", "Cost Waterfall", "components/cost-waterfall", "activity"],
+  ["See revenue and key metrics together.", "Metrics Dashboard", "blocks/metrics-dashboard", "grid"],
+  ["Put your workspace’s apps in one place.", "App Directory", "blocks/app-directory", "layers"],
+] as const;
+
+const footer = [
+  ["Product", [["Components", "/components"], ["Blocks", "#blocks"], ["Templates", "#templates"], ["Support", "#support"]]],
+  ["Docs", [["Introduction", "/docs"], ["Installation", "/docs#installation"], ["MCP", "/docs#mcp"], ["Design system", "/design-system"]]],
+  ["Project", [["GitHub", github], ["Issues", `${github}/issues`], ["License", "/catalog/AFFECTUI-LICENSE.txt"]]],
+] as const;
+
 export default function HomePage() {
+  const total = catalog.length;
   return (
-    <div className="min-h-dvh bg-shell text-ink">
-      <header className="sticky top-0 z-40 border-b border-line/70 bg-shell/85 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-[1240px] items-center gap-3 px-4 sm:gap-6 sm:px-5">
-          <Link href="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded text-[13px] font-medium focus-visible:outline-2 focus-visible:outline-accent"><Icon name="logo" className="size-4" /><span className="hidden sm:inline">TavrixUI</span><span className="sm:hidden">TavrixUI</span></Link>
-          <details className="relative hidden md:block">
-            <summary className="flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-1.5 text-[13px] text-muted hover:text-ink [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-accent">Library <Icon name="down" className="size-3 motion-safe:transition-transform group-open:rotate-180" /></summary>
-            <div className="absolute top-full left-0 mt-1 w-44 rounded-xl border border-line bg-surface p-1 shadow-xl">
-              {[["Components", "/components"], ["Screens", "/components"], ["Blocks", "/components"], ["Illustrations", "/components"], ["Motion", "/components"]].map(([name, href]) => (
-                <Link key={name} href={href} className="block rounded-lg px-3 py-2 text-[13px] text-muted hover:bg-raised hover:text-ink">{name}</Link>
-              ))}
-            </div>
-          </details>
-          <Link href="/docs" className="hidden rounded-full px-3 py-1.5 text-[13px] text-muted hover:text-ink md:block focus-visible:outline-2 focus-visible:outline-accent">Docs</Link>
-          <a href={githubUrl} className="hidden rounded-full px-3 py-1.5 text-[13px] text-muted hover:text-ink md:block focus-visible:outline-2 focus-visible:outline-accent">GitHub</a>
-          <div className="ml-auto flex items-center gap-2">
-            <ThemeSwitch />
-            <GitHubStars />
-            <Link href="/login" className="hidden rounded-full bg-raised px-3 py-1.5 text-[13px] hover:bg-line sm:block focus-visible:outline-2 focus-visible:outline-accent">Log In</Link>
-            <Link href="/components" className={`${button} shrink-0 whitespace-nowrap bg-ink px-3 text-shell hover:opacity-90 sm:px-4`}><span className="sm:hidden">Library</span><span className="hidden sm:inline">Browse library</span></Link>
-          </div>
-        </div>
-      </header>
-
+    <div className={styles.home}>
+      <a className={styles.skip} href="#content">Skip to content</a>
+      <HomeHeader />
+      <HomeTheme />
       <main id="content">
-        <HomeHero />
-        <TrustStrip />
-
-        <section className="px-5 py-24 sm:py-32">
-          <div className="mx-auto max-w-[1240px]">
-            <h2 className={sectionTitle}>Agents first,<br />the rest of your app too</h2>
-            <p className={sectionText}>Real React previews for the pieces AI products need most — and the ordinary UI around them.</p>
-            <HomeShowcase />
-          </div>
-        </section>
-
-        <Testimonials />
-
-        <section className="border-y border-line/60 bg-canvas px-5 py-24 sm:py-32">
-          <div className="mx-auto max-w-[1240px]">
-            <h2 className={sectionTitle}>Complete screens,<br />not just parts</h2>
-            <p className={sectionText}>The surrounding app is here as well: chat, integrations, CRM and analytics, ready to adapt.</p>
-            <ScreenShowcase />
-          </div>
-        </section>
-
-        <McpSection />
-
-        <section className="px-5 py-24 sm:py-32">
-          <div className="mx-auto max-w-[1240px]">
-            <h2 className={sectionTitle}>One file per piece,<br />code you own</h2>
-            <p className={sectionText}>No black box. Copy the source, change a color, keep the rest.</p>
-            <div className="mt-12 grid gap-4 md:grid-cols-3">
-              <article className="rounded-[14px] border border-line bg-surface p-4">
-                <div className="grid h-40 place-items-center rounded-[10px] border border-line bg-stage p-4">
-                  <div className="w-full max-w-[240px] rounded-lg border border-line bg-surface p-3 text-[11px] shadow-sm">
-                    <p className="text-muted">› zsh</p>
-                    <p className="mt-2"><span className="text-muted">$</span> npx shadcn@latest add thinking-loader</p>
-                    <p className="mt-2 text-accent">✓ Created 1 file</p>
-                    <div className="mt-3 rounded-md border border-line bg-canvas px-2 py-1.5 text-muted">TSX &nbsp; thinking-loader.tsx <span className="float-right text-accent">New</span></div>
-                  </div>
-                </div>
-                <h3 className="mt-4 text-[14px] font-medium">One command, one file</h3>
-                <p className="mt-2 text-[13px] leading-6 text-muted">Install with the shadcn CLI or copy from the Code tab. Each piece lands as one TSX file, styles included.</p>
-              </article>
-              <article className="rounded-[14px] border border-line bg-surface p-4">
-                <div className="grid h-40 place-items-center rounded-[10px] border border-line bg-stage p-4">
-                  <div className="flex w-full max-w-[240px] items-center gap-3 rounded-lg border border-line bg-surface p-3 text-[11px]">
-                    <span className="grid size-12 place-items-center rounded-full bg-raised text-[10px] text-muted">Preview</span>
-                    <div className="flex-1 space-y-2">
-                      <div className="flex items-center gap-1.5"><span className="size-3 rounded-full bg-accent" /><span className="size-3 rounded-full bg-primary" /><span className="size-3 rounded-full bg-line" /></div>
-                      <div className="h-1.5 rounded-full bg-line" />
-                      <div className="h-5 rounded-md bg-primary/80" />
-                    </div>
-                  </div>
-                </div>
-                <h3 className="mt-4 text-[14px] font-medium">Yours to change</h3>
-                <p className="mt-2 text-[13px] leading-6 text-muted">Plain React and CSS variables. Change a radius or a color, keep everything else.</p>
-              </article>
-              <article className="rounded-[14px] border border-line bg-surface p-4">
-                <div className="grid h-40 place-items-center rounded-[10px] border border-line bg-stage p-4">
-                  <div className="grid w-full max-w-[240px] grid-cols-2 gap-2 rounded-lg border border-line bg-surface p-3 text-[10px]">
-                    <div className="rounded-md bg-canvas p-3 text-center text-muted">☀ Light</div>
-                    <div className="rounded-md bg-ink p-3 text-center text-shell">☾ Dark</div>
-                    <div className="col-span-2 rounded-md bg-raised p-2 text-center text-muted">motion-safe: reduced motion</div>
-                  </div>
-                </div>
-                <h3 className="mt-4 text-[14px] font-medium">Light and dark, built in</h3>
-                <p className="mt-2 text-[13px] leading-6 text-muted">Every piece follows your theme, and motion respects reduced-motion settings.</p>
-              </article>
+        <section className={styles.hero} aria-labelledby="hero-title">
+          <div className={styles.heroCopy}>
+            <Link href="/components" className={styles.heroBadge}><span>{total} catalog items</span> Explore all <Icon name="arrow" /></Link>
+            <h1 id="hero-title">TavrixUI components for AI agents</h1>
+            <p>React components, blocks and templates: <Link href="#components">AI chat and agents</Link>, <Link href="#templates">dashboards and charts</Link>, and <Link href="#blocks">the UI around them</Link>. Paste the code or hand your agent the prompt.</p>
+            <div className={styles.actions}>
+              <Link href="/components" className={`${styles.button} ${styles.primary}`}>Browse components</Link>
+              <Link href="#support" className={`${styles.button} ${styles.secondary} ${styles.heroSecondary}`}>Support TavrixUI</Link>
             </div>
+            <InstallCommand />
+          </div>
+          <HeroMosaic />
+        </section>
+
+        <section aria-label="TavrixUI at a glance" className={`${styles.section} ${styles.statsSection}`}>
+          <dl className={styles.stats}>
+            {[ ["catalog items", total], ["free to use", freeCount], ["command to install", 1], ["written in", "TypeScript"] ].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>
+          <p>Works with <Link href="/docs#mcp">Claude Code</Link>, <Link href="/docs#mcp">Cursor</Link>, <Link href="/docs#mcp">Codex</Link> and any <Link href="/docs#installation">shadcn</Link> project.</p>
+        </section>
+
+        <section id="components" className={styles.section} aria-labelledby="component-title">
+          <header className={styles.intro}><h2 id="component-title">Browse by what you’re building</h2><p>Pick a group to see the pieces live, from agent runs and chat to the inputs, charts and checkout around them.</p></header>
+          <HomeShowcase />
+        </section>
+
+        <section id="templates" className={`${styles.section} ${styles.templates}`} aria-labelledby="template-title">
+          <header className={styles.intro}><h2 id="template-title">Assembled into real apps</h2><p>Five examples from the TavrixUI catalog. Pick an app and try its interactive preview.</p></header>
+          <ScreenShowcase />
+        </section>
+
+        <section className={styles.section} aria-labelledby="ways-title">
+          <header className={`${styles.intro} ${styles.introLeft}`}><h2 id="ways-title">Four ways in</h2><p>Copy it, prompt it, install it or ask for it. Choose the workflow that fits your project.</p></header>
+          <WaysIn />
+        </section>
+
+        <section id="support" className={styles.section} aria-labelledby="support-title">
+          <header className={styles.intro}><h2 id="support-title">Start free. Support the project.</h2><p>Install free pieces from the public registry. If they help, support TavrixUI on GitHub.</p></header>
+          <AccessPlans freeCount={freeCount} total={total} />
+        </section>
+
+        <section id="blocks" className={styles.section} aria-labelledby="picks-title">
+          <header className={styles.intro}><h2 id="picks-title">From the catalog</h2><p>Components, blocks and screens you can explore next.</p></header>
+          <ul className={styles.highlights}>
+            {highlights.map(([detail, name, key, icon]) => <li key={key}><Link href={`/${key}`} prefetch={false}><span>{detail}</span><Icon name="diagonal" className={styles.highlightArrow} /><span className={styles.highlightName}><i><Icon name={icon} /></i>{catalog.find((item) => itemKey(item) === key)?.name ?? name}</span></Link></li>)}
+          </ul>
+        </section>
+
+        <section className={`${styles.section} ${styles.faq}`} aria-labelledby="faq-title">
+          <header className={`${styles.intro} ${styles.introLeft}`}><h2 id="faq-title">Before you start</h2><p>Anything else is in <Link href="/docs">the docs</Link>.</p></header>
+          <div className={styles.accordion}>
+            {faqs.map(([question, answer], index) => <details key={question} name="home-faq" open={index === 0}><summary>{question}<Icon name="down" /></summary><p>{answer}</p></details>)}
           </div>
         </section>
 
-        <CompareSection />
-
-        <section className="px-5 py-24 sm:py-32">
-          <div className="mx-auto max-w-2xl">
-            <h2 className={sectionTitle}>Questions, answered</h2>
-            <div className="mt-12 border-t border-line">
-              {faqs.map(([question, answer]) => (
-                <details key={question} className="group border-b border-line py-4">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[14px] font-medium marker:hidden [&::-webkit-details-marker]:hidden">
-                    {question}<Icon name="down" className="size-4 shrink-0 text-muted motion-safe:transition-transform group-open:rotate-180" />
-                  </summary>
-                  <p className="max-w-xl pt-3 text-[13px] leading-6 text-muted">{answer}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="px-5 pb-24 text-center sm:pb-32">
-          <h2 className={sectionTitle}>Free to use, easy to support</h2>
-          <p className={sectionText}>Every piece is yours to copy. If TavrixUI saves you time, give the project a star on GitHub.</p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/components" className={`${button} bg-ink px-5 text-shell hover:opacity-90`}>Browse library <Icon name="arrow" className="size-4" /></Link>
-            <a href={githubUrl} className={`${button} border border-line bg-surface hover:bg-raised`}><Icon name="heart" className="size-4 text-accent" /> GitHub</a>
+        <section className={`${styles.section} ${styles.ctaSection}`} aria-labelledby="cta-title">
+          <div className={styles.cta}>
+            <header className={styles.intro}><h2 id="cta-title">{total} catalog items. {freeCount} are free.</h2><p>Start with the free components today. No account needed.</p></header>
+            <div className={styles.actions}><Link href="/components" className={`${styles.button} ${styles.primary}`}>Browse components</Link><Link href="/docs" className={`${styles.button} ${styles.secondary}`}>Read the docs</Link></div>
+            <InstallCommand />
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-line bg-canvas px-5 py-12 text-[13px]">
-        <div className="mx-auto grid max-w-[1240px] gap-10 sm:grid-cols-[2fr_1fr_1fr_1fr]">
-          <div>
-            <Link href="/" className="flex items-center gap-2 font-medium"><Icon name="logo" className="size-4" /> TavrixUI</Link>
-            <p className="mt-3 max-w-xs text-[13px] leading-6 text-muted">Agent-ready React UI for AI products — one file each, no dependencies.</p>
-            <a href={githubUrl} className="mt-4 inline-flex items-center gap-1.5 text-muted hover:text-accent"><Icon name="heart" className="size-3.5" /> GitHub</a>
-          </div>
-          {[
-            ["Site", [["Home", "/"], ["Components", "/components"], ["Screens", "/components"], ["Blocks", "/components"], ["Illustrations", "/components"], ["Motion", "/components"], ["GitHub", githubUrl], ["Changelog", "/docs"]]],
-            ["Docs", [["Introduction", "/docs"], ["Installation", "/docs"], ["Design System", "/design-system"], ["Accessibility", "/docs"], ["Guides", "/docs"], ["Compare", "/docs"]]],
-            ["Legal & Account", [["Account", "/login"], ["License", "/catalog/AFFECTUI-LICENSE.txt"], ["Terms", "/docs"], ["Privacy", "/docs"], ["Refund", "/docs"], ["Imprint", "/docs"], ["Contact", "/docs"]]],
-          ].map(([title, links]) => (
-            <nav key={title as string} aria-label={title as string}>
-              <h2 className="font-medium">{title}</h2>
-              <ul className="mt-3 space-y-2 text-muted">
-                {(links as [string, string][]).map(([name, href]) => <li key={name}>{href.startsWith("http") ? <a href={href} className="rounded hover:text-ink focus-visible:outline-2 focus-visible:outline-accent">{name}</a> : <Link href={href} className="rounded hover:text-ink focus-visible:outline-2 focus-visible:outline-accent">{name}</Link>}</li>)}
-              </ul>
-            </nav>
-          ))}
+      <footer className={styles.footer}>
+        <div className={styles.footerGrid}>
+          <div><Link href="/" className={styles.brand}><Icon name="logo" /> TavrixUI</Link><p>Components for AI agents.</p></div>
+          {footer.map(([title, links]) => <nav key={title} aria-label={title}><h2>{title}</h2><ul>{links.map(([label, href]) => <li key={label}><Link href={href}>{label}</Link></li>)}</ul></nav>)}
         </div>
-        <p className="mx-auto mt-12 max-w-[1240px] text-xs text-muted">Created by TavrixUI</p>
+        <p className={styles.copyright}>© TavrixUI</p>
+        <div className={styles.wordmark} aria-hidden="true">TavrixUI</div>
       </footer>
     </div>
   );

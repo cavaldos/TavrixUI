@@ -9,8 +9,7 @@ import { CatalogSource, smallButton } from "./catalog-source";
 import { CatalogStatusControl } from "./catalog-status-control";
 import { useCatalogTheme } from "./catalog-theme";
 import { Icon } from "./icons";
-
-const tab = `flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[13px] text-muted hover:text-ink motion-safe:transition-colors aria-pressed:bg-surface aria-pressed:text-ink ${focus}`;
+import styles from "./(site)/home.module.css";
 
 const HighlightedUsage = lazy(() => import("./catalog-highlight"));
 
@@ -165,39 +164,42 @@ export function CatalogDetail({ item }: { item: CatalogItem }) {
   const free = item.access === "free";
 
   return (
-    <div className="mx-auto max-w-[74rem] px-4 pt-6 pb-14 sm:px-10 lg:px-[60px] lg:pt-7">
-      <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-[13px] text-muted">
+    <div className="max-w-[74rem] px-3 pt-7 pb-14 min-[701px]:px-5 lg:pt-9">
+      <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-[13px] text-(--home-muted)">
+        <Link href="/" className={`rounded hover:text-ink ${focus}`}>Home</Link>
+        <Icon name="chevron" className="size-3" />
         <Link href="/components" onClick={() => { setQuery(""); setView({ ...defaultView, section: group?.id ?? "all" }); }} className={`rounded hover:text-ink ${focus}`}>{group?.name ?? "Library"}</Link>
         <Icon name="chevron" className="size-3" />
         <span aria-current="page" className="text-ink">{item.name}</span>
       </nav>
-      <div className="flex flex-wrap items-center gap-3 motion-safe:animate-catalog-in"><h1 className="text-[28px] leading-[1.375] font-semibold tracking-tight sm:text-[32px]">{item.name}</h1><CatalogStatusControl item={item} variant="buttons" /></div>
-      <p className="mt-2 max-w-[95ch] text-sm leading-6 text-muted sm:text-base">{item.description ?? demo ?? "This component has not been implemented locally yet."}</p>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2"><h1 className="text-[clamp(36px,3.75vw,54px)] leading-[1.08] font-medium tracking-[-0.05em]">{item.name}</h1><CatalogStatusControl item={item} variant="buttons" /></div>
+      <p className="mt-3 max-w-[95ch] text-[15px] leading-[22px] text-(--home-muted)">{item.description ?? demo ?? "This component has not been implemented locally yet."}</p>
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <button type="button" aria-pressed={isSaved} onClick={() => toggleSaved(item)} className={`${smallButton} border border-line aria-pressed:text-accent`}><Icon name="bookmark" className={`size-3.5 ${isSaved ? "fill-current" : ""}`} /> Save</button>
+        <button type="button" aria-pressed={isSaved} onClick={() => toggleSaved(item)} className={`${styles.button} ${styles.secondary} aria-pressed:text-accent`}><Icon name="bookmark" className={`size-3.5 ${isSaved ? "fill-current" : ""}`} /> Save</button>
       </div>
       {item.sourceFiles ? <p className="mt-3 text-xs text-muted">To reuse this local React demo, copy all files from the Code tab into the same folder, then import <code>{item.name.replaceAll(" ", "")}</code> from <code>./{item.id}</code>.</p>
         : demo && <p className="mt-3 text-xs text-muted">This is a local Tailwind demo; there’s no downloadable source in the catalog.</p>}
-      <div className="mt-6 mb-3 flex flex-wrap items-center justify-between gap-2 sm:mt-7">
-        <div role="group" aria-label="Item view" className="inline-flex items-center rounded-full bg-raised p-0.5">
-          <button type="button" aria-pressed={!showCode} onClick={() => setShowCode(false)} className={tab}><Icon name="eye" className="size-3.5" /> Preview</button>
-          {(free || item.sourceFiles) && <button type="button" aria-pressed={showCode} onClick={() => setShowCode(true)} className={tab}><Icon name="code" className="size-3.5" /> Code</button>}
-        </div>
-        {isReady(item) && !showCode && <div className="flex items-center gap-2">
-          <span className="hidden items-center gap-1.5 px-2 text-[13px] text-muted sm:flex"><Icon name="palette" className="size-3.5" /> Style <span className="text-ink">Clean</span></span>
-          <div role="group" aria-label="Preview theme" className="flex rounded-full bg-raised p-0.5">
-            {(["light", "dark"] as const).map((theme) => <button key={theme} type="button" aria-label={`${theme === "light" ? "Light" : "Dark"} preview`} aria-pressed={activeTheme === theme} onClick={() => setPreviewTheme(theme)} className={`grid size-7 cursor-pointer place-items-center rounded-full text-muted aria-pressed:bg-line aria-pressed:text-ink ${focus}`}><Icon name={theme === "light" ? "sun" : "moon"} className="size-3.5" /></button>)}
+      <div className="mt-7 min-w-0 rounded-[23px] bg-(--home-card) p-2.5 sm:mt-9 sm:p-4">
+        <div id="item-view" className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div role="group" aria-label="Item view" className={styles.tabs}>
+            <button type="button" aria-pressed={!showCode} onClick={() => setShowCode(false)}>Preview</button>
+            {(free || item.sourceFiles) && <button type="button" aria-pressed={showCode} onClick={() => setShowCode(true)}>Code</button>}
           </div>
-          <button type="button" onClick={() => setPreview(preview + 1)} className={smallButton}>Reset preview</button>
-        </div>}
+          {isReady(item) && !showCode && <div className="flex items-center gap-2">
+            <div role="group" aria-label="Preview theme" className="flex rounded-full bg-raised p-0.5">
+              {(["light", "dark"] as const).map((theme) => <button key={theme} type="button" aria-label={`${theme === "light" ? "Light" : "Dark"} preview`} aria-pressed={activeTheme === theme} onClick={() => setPreviewTheme(theme)} className={`grid size-7 cursor-pointer place-items-center rounded-full text-muted aria-pressed:bg-line aria-pressed:text-ink ${focus}`}><Icon name={theme === "light" ? "sun" : "moon"} className="size-3.5" /></button>)}
+            </div>
+            <button type="button" onClick={() => setPreview(preview + 1)} className={smallButton}>Reset preview</button>
+          </div>}
+        </div>
+        {showCode ? <div className="motion-safe:animate-catalog-in"><CatalogSource item={item} /></div> : <CatalogPreview key={preview} item={item} theme={previewTheme} />}
       </div>
-      {showCode ? <div className="motion-safe:animate-catalog-in"><CatalogSource item={item} /></div> : <CatalogPreview key={preview} item={item} theme={previewTheme} />}
       <CatalogDocs item={item} />
       {free && (
         <section id="usage" className="mt-9 scroll-mt-6 border-t border-line pt-6">
           <h2 className="text-xl font-semibold tracking-tight">Installation</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted">
-            <li>Copy the React component and Tailwind stylesheet from the <button type="button" onClick={() => { setShowCode(true); document.getElementById("catalog-main")?.scrollIntoView(); }} className={`cursor-pointer rounded text-ink underline underline-offset-4 ${focus}`}>Code view</button>.</li>
+            <li>Copy the React component and Tailwind stylesheet from the <button type="button" onClick={() => { setShowCode(true); document.getElementById("item-view")?.scrollIntoView(); }} className={`cursor-pointer rounded text-ink underline underline-offset-4 ${focus}`}>Code view</button>.</li>
             <li>Import the stylesheet after <code className="text-ink">@import &quot;tailwindcss&quot;;</code> in your main CSS file.</li>
             <li>Import the React component and retain the <a href="/catalog/AFFECTUI-LICENSE.txt" className="text-ink underline underline-offset-4">MIT license notice</a>.</li>
           </ol>
