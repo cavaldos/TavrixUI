@@ -10,6 +10,24 @@ export const sections = [
 
 export type ItemStatus = "waiting" | "pending" | "ready" | "done";
 
+export type CatalogDocProp = { name: string; type?: string; default?: string; description?: string };
+
+export type CatalogDocs = {
+  whenToUse?: string[];
+  whenNotToUse?: { text: string; link?: { label: string; href: string } }[];
+  usage?: string;
+  props?: CatalogDocProp[];
+  installation?: string[];
+  apiReference?: string[];
+  keyboard?: string[];
+  accessibility?: string[];
+  motion?: string[];
+  responsive?: string[];
+  notesForAi?: string[];
+  requirements?: string[];
+  related?: string[];
+};
+
 export type CatalogItem = {
   id: string;
   name: string;
@@ -20,6 +38,7 @@ export type CatalogItem = {
   stylePath?: string;
   sourceFiles?: string[];
   description?: string;
+  docs?: CatalogDocs;
 };
 
 const demoDescriptions: Record<string, string> = {

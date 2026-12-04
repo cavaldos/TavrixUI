@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { demoDescription, isReady, itemKey, sections, type CatalogItem } from "./catalog";
+import { lazy, Suspense, useState } from "react";
+import { catalog, demoDescription, isReady, itemKey, sections, type CatalogDocProp, type CatalogItem } from "./catalog";
 import { CatalogPreview } from "./catalog-preview";
 import { defaultView, focus, useCatalogUI } from "./catalog-shell";
 import { CatalogSource, smallButton } from "./catalog-source";
@@ -11,6 +11,146 @@ import { useCatalogTheme } from "./catalog-theme";
 import { Icon } from "./icons";
 
 const tab = `flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[13px] text-muted hover:text-ink motion-safe:transition-colors aria-pressed:bg-surface aria-pressed:text-ink ${focus}`;
+
+const HighlightedUsage = lazy(() => import("./catalog-highlight"));
+
+const docSection = "mt-9 scroll-mt-6 border-t border-line pt-6";
+const docHeading = "text-xl font-semibold tracking-tight";
+const docList = "mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted";
+
+function DocLines({ lines }: { lines: string[] }) {
+  return (
+    <div className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
+      {lines.map((line, i) =>
+        line.startsWith("- ") ? <li key={i} className="list-disc pl-1 marker:text-faint">{line.slice(2)}</li> : <p key={i}>{line}</p>,
+      )}
+    </div>
+  );
+}
+
+function DocProps({ props }: { props: CatalogDocProp[] }) {
+  return (
+    <section className={docSection}>
+      <h2 className={docHeading}>Props</h2>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr className="border-b border-line text-xs uppercase tracking-wide text-faint">
+              <th className="py-2 pr-4 font-medium">Name</th>
+              <th className="py-2 pr-4 font-medium">Type</th>
+              <th className="py-2 pr-4 font-medium">Default</th>
+              <th className="py-2 font-medium">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            {props.map((prop) => (
+              <tr key={prop.name} className="border-b border-line align-top">
+                <td className="py-2 pr-4 font-mono text-[13px] text-ink">{prop.name}</td>
+                <td className="py-2 pr-4 font-mono text-[13px] text-muted">{prop.type}</td>
+                <td className="py-2 pr-4 font-mono text-[13px] text-muted">{prop.default}</td>
+                <td className="py-2 text-muted">{prop.description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function CatalogDocs({ item }: { item: CatalogItem }) {
+  const docs = item.docs;
+  if (!docs) return null;
+  const related = (docs.related ?? []).map((id) => catalog.find((entry) => entry.id === id)).filter(Boolean) as CatalogItem[];
+  return (
+    <>
+      {docs.whenToUse?.length ? (
+        <section className={docSection}>
+          <h2 className={docHeading}>When to use</h2>
+          <ul className={docList}>{docs.whenToUse.map((line, i) => <li key={i}>{line}</li>)}</ul>
+        </section>
+      ) : null}
+      {docs.whenNotToUse?.length ? (
+        <section className={docSection}>
+          <h2 className={docHeading}>When not to use</h2>
+          <ul className={docList}>
+            {docs.whenNotToUse.map((entry, i) => (
+              <li key={i}>{entry.text}{entry.link && <> <Link href={entry.link.href} className={`text-ink underline underline-offset-4 ${focus}`}>{entry.link.label}</Link></>}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {docs.installation?.length ? (
+        <section className={docSection}>
+          <h2 className={docHeading}>Installation</h2>
+          <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted">{docs.installation.map((line, i) => <li key={i}>{line}</li>)}</ol>
+        </section>
+      ) : null}
+      {docs.usage ? (
+        <section className={docSection}>
+          <h2 className={docHeading}>Usage</h2>
+          <pre className="catalog-code mt-3 overflow-auto bg-raised p-4 font-mono text-xs leading-relaxed"><code><Suspense fallback={docs.usage}><HighlightedUsage source={docs.usage} path="usage.tsx" /></Suspense></code></pre>
+        </section>
+      ) : null}
+      {docs.props?.length ? <DocProps props={docs.props} /> : null}
+      {docs.apiReference?.length ? (
+        <section className={docSection}>
+          <h2 className={docHeading}>API reference</h2>
+          <ul className={docList}>{docs.apiReference.map((line, i) => <li key={i}>{line}</li>)}</ul>
+        </section>
+      ) : null}
+      {docs.accessibility?.length ? (
+        <section className={docSection}>
+          <h2 className={docHeading}>Accessibility</h2>
+          <ul className={docList}>{docs.accessibility.map((line, i) => <li key={i}>{line}</li>)}</ul>
+          {docs.keyboard?.length ? (
+            <>
+              <h3 className="mt-5 text-base font-semibold tracking-tight">Keyboard</h3>
+              <ul className={docList}>{docs.keyboard.map((line, i) => <li key={i}>{line}</li>)}</ul>
+            </>
+          ) : null}
+        </section>
+      ) : docs.keyboard?.length ? (
+        <section className={docSection}>
+          <h2 className={docHeading}>Keyboard</h2>
+          <ul className={docList}>{docs.keyboard.map((line, i) => <li key={i}>{line}</li>)}</ul>
+        </section>
+      ) : null}
+      {docs.motion?.length ? (
+        <section className={docSection}>
+          <h2 className={docHeading}>Motion</h2>
+          <ul className={docList}>{docs.motion.map((line, i) => <li key={i}>{line}</li>)}</ul>
+        </section>
+      ) : null}
+      {docs.responsive?.length ? (
+        <section className={docSection}>
+          <h2 className={docHeading}>Responsive</h2>
+          <DocLines lines={docs.responsive} />
+        </section>
+      ) : null}
+      {docs.notesForAi?.length ? (
+        <section className={docSection}>
+          <h2 className={docHeading}>Notes for AI</h2>
+          <ul className={docList}>{docs.notesForAi.map((line, i) => <li key={i}>{line}</li>)}</ul>
+        </section>
+      ) : null}
+      {docs.requirements?.length ? (
+        <section className={docSection}>
+          <h2 className={docHeading}>Requirements</h2>
+          <ul className={docList}>{docs.requirements.map((line, i) => <li key={i}>{line}</li>)}</ul>
+        </section>
+      ) : null}
+      {related.length ? (
+        <section className={docSection}>
+          <h2 className={docHeading}>Related</h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {related.map((entry) => <li key={entry.id}><Link href={`/${itemKey(entry)}`} className={`rounded-full border border-line px-3 py-1.5 text-[13px] text-muted hover:text-ink ${focus}`}>{entry.name}</Link></li>)}
+          </ul>
+        </section>
+      ) : null}
+    </>
+  );
+}
 
 export function CatalogDetail({ item }: { item: CatalogItem }) {
   const [showCode, setShowCode] = useState(false);
@@ -52,6 +192,7 @@ export function CatalogDetail({ item }: { item: CatalogItem }) {
         </div>}
       </div>
       {showCode ? <div className="motion-safe:animate-catalog-in"><CatalogSource item={item} /></div> : <CatalogPreview key={preview} item={item} theme={previewTheme} />}
+      <CatalogDocs item={item} />
       {free && (
         <section id="usage" className="mt-9 scroll-mt-6 border-t border-line pt-6">
           <h2 className="text-xl font-semibold tracking-tight">Installation</h2>
