@@ -17,7 +17,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const statuses = await readCatalogStatuses();
   return (
     <html lang="en" className="bg-shell antialiased" suppressHydrationWarning>
-      <body className="dark scheme-dark min-h-dvh bg-shell font-sans text-ink" suppressHydrationWarning>
+      <body className="catalog-dark scheme-dark min-h-dvh bg-shell font-sans text-ink" suppressHydrationWarning>
         <CatalogTheme>
           <CatalogStatusProvider initialStatuses={statuses}>{children}</CatalogStatusProvider>
         </CatalogTheme>

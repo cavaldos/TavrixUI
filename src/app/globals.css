@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @import "./catalog-styles.css";
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* Catalog chrome follows the page; demo styles follow their own stage. */
+@custom-variant dark (&:where(.dark, .dark *, body.catalog-dark, body.catalog-dark :not([data-catalog-stage], [data-catalog-stage] *)));
 
 @media (prefers-reduced-motion: no-preference) {
   .theme-transition::view-transition-group(root),
@@ -62,7 +63,8 @@
   --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
 }
 
-:root {
+:root,
+[data-catalog-stage].dark {
   --shell: #0c0c0d;
   --canvas: #121213;
   --surface: #19191b;

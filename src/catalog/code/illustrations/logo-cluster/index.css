@@ -36,7 +36,6 @@
   @apply [opacity:0];
   @apply [scale:0.6];
 }
-.ui-lc-mid svg { @apply [width:34%]; @apply [height:auto]; }
 .ui-lc[data-shown] .ui-lc-mid { @apply [animation:ui-lc-mid_420ms_var(--ui-lc-ease-out)_both]; }
 .ui-lc-bubble {
   @apply [position:absolute];

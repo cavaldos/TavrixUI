@@ -6,7 +6,7 @@ import { Icon } from "./icons";
 
 function applyTheme(light: boolean) {
   document.body.classList.toggle("light", light);
-  document.body.classList.toggle("dark", !light);
+  document.body.classList.toggle("catalog-dark", !light);
   document.body.classList.toggle("scheme-light", light);
   document.body.classList.toggle("scheme-dark", !light);
 }
@@ -23,8 +23,12 @@ export function CatalogTheme({ children }: { children: ReactNode }) {
   return <Theme.Provider value={{ light, setLight }}>{children}</Theme.Provider>;
 }
 
+export function useCatalogTheme() {
+  return useContext(Theme);
+}
+
 export function ThemeSwitch() {
-  const { light, setLight } = useContext(Theme);
+  const { light, setLight } = useCatalogTheme();
 
   function changeTheme(next: boolean, event: MouseEvent<HTMLButtonElement>) {
     if (next === (activeTransition?.light ?? light)) return;

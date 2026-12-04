@@ -1,7 +1,7 @@
 /* Voice Session — a live voice call with an agent: both voices as waves, the
    pause between them measured, the words as they are spoken, voice-to-voice
    latency against a budget. Light theme is the base; dark overrides via
-   :where(.dark) / [data-theme="dark"] (the catalog stage toggles body.dark). */
+   :where(.dark) / [data-theme="dark"]. */
 
 .ui-vsnc {
   --ui-vsnc-card: var(--aui-surface, #ffffff);

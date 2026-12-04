@@ -85,7 +85,7 @@ const ENTRIES: EntrySpec[] = [
     icon: <GitHubIcon />, change: ["pricing-v2", "main"],
   },
   {
-    t: 1.5, id: "deploy", action: "Deployed", target: "example.com", system: "Vercel",
+    t: 1.5, id: "deploy", action: "Deployed", target: "workspace.example", system: "Vercel",
     icon: <VercelIcon />, change: ["#481", "#483 in production"], dependsOn: ["pr"],
   },
   {

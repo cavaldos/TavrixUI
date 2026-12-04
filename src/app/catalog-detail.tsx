@@ -7,6 +7,7 @@ import { CatalogPreview } from "./catalog-preview";
 import { defaultView, focus, useCatalogUI } from "./catalog-shell";
 import { CatalogSource, smallButton } from "./catalog-source";
 import { CatalogStatusControl } from "./catalog-status-control";
+import { useCatalogTheme } from "./catalog-theme";
 import { Icon } from "./icons";
 
 const tab = `flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[13px] text-muted hover:text-ink motion-safe:transition-colors aria-pressed:bg-surface aria-pressed:text-ink ${focus}`;
@@ -15,12 +16,13 @@ export function CatalogDetail({ item }: { item: CatalogItem }) {
   const [showCode, setShowCode] = useState(false);
   const [preview, setPreview] = useState(0);
   const [previewTheme, setPreviewTheme] = useState<"light" | "dark">();
+  const { light } = useCatalogTheme();
+  const activeTheme = previewTheme ?? (light ? "light" : "dark");
   const { saved, toggleSaved, setQuery, setView } = useCatalogUI();
   const group = sections.find((group) => group.id === item.section);
   const isSaved = saved.includes(itemKey(item));
   const demo = demoDescription(item);
   const free = item.access === "free";
-  const themedPreview = itemKey(item).endsWith("components/agent-checkpoints") || itemKey(item).endsWith("components/agent-crew") || itemKey(item).endsWith("components/agent-fleet") || itemKey(item).endsWith("components/agent-graph") || itemKey(item).endsWith("components/agent-sequence") || itemKey(item).endsWith("components/agent-handoff");
 
   return (
     <div className="mx-auto max-w-[74rem] px-4 pt-6 pb-14 sm:px-10 lg:px-[60px] lg:pt-7">
@@ -43,9 +45,9 @@ export function CatalogDetail({ item }: { item: CatalogItem }) {
         </div>
         {isReady(item) && !showCode && <div className="flex items-center gap-2">
           <span className="hidden items-center gap-1.5 px-2 text-[13px] text-muted sm:flex"><Icon name="palette" className="size-3.5" /> Style <span className="text-ink">Clean</span></span>
-          {themedPreview && <div role="group" aria-label="Preview theme" className="flex rounded-full bg-raised p-0.5">
-            {(["light", "dark"] as const).map((theme) => <button key={theme} type="button" aria-label={`${theme === "light" ? "Light" : "Dark"} preview`} aria-pressed={previewTheme === theme} onClick={() => setPreviewTheme(theme)} className={`grid size-7 cursor-pointer place-items-center rounded-full text-muted aria-pressed:bg-line aria-pressed:text-ink ${focus}`}><Icon name={theme === "light" ? "sun" : "moon"} className="size-3.5" /></button>)}
-          </div>}
+          <div role="group" aria-label="Preview theme" className="flex rounded-full bg-raised p-0.5">
+            {(["light", "dark"] as const).map((theme) => <button key={theme} type="button" aria-label={`${theme === "light" ? "Light" : "Dark"} preview`} aria-pressed={activeTheme === theme} onClick={() => setPreviewTheme(theme)} className={`grid size-7 cursor-pointer place-items-center rounded-full text-muted aria-pressed:bg-line aria-pressed:text-ink ${focus}`}><Icon name={theme === "light" ? "sun" : "moon"} className="size-3.5" /></button>)}
+          </div>
           <button type="button" onClick={() => setPreview(preview + 1)} className={smallButton}>Reset preview</button>
         </div>}
       </div>

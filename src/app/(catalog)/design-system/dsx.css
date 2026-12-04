@@ -24,9 +24,9 @@ body.light .dsx {
 .design-system-doc { padding: 36px 28px 96px; }
 
 .dsx { --ui-dsx-focus: #0060e2b3; --dsx-hover: #f9f9f9; --dsx-stripe: #f9f9f9; --dsx-corner: #00000038; max-width: 720px; margin: 0px auto; }
-body.dark .dsx { --ui-dsx-focus: #4d8dffcc; --dsx-hover: color-mix(in srgb, var(--card), #fff 2%); --dsx-stripe: color-mix(in srgb, var(--card), #fff 3%); --dsx-corner: #ffffff42; }
-.dsx-d, body.dark .dsx-l { display: none; }
-body.dark .dsx-d { display: inline; }
+body.catalog-dark .dsx { --ui-dsx-focus: #4d8dffcc; --dsx-hover: color-mix(in srgb, var(--card), #fff 2%); --dsx-stripe: color-mix(in srgb, var(--card), #fff 3%); --dsx-corner: #ffffff42; }
+.dsx-d, body.catalog-dark .dsx-l { display: none; }
+body.catalog-dark .dsx-d { display: inline; }
 .dsx__head { margin-bottom: 28px; }
 .dsx__title { letter-spacing: -0.5px; color: var(--text); font-size: 24px; font-weight: 600; line-height: 32px; }
 .dsx__lead { color: var(--text-muted); margin-top: 4px; font-size: 14px; }
@@ -41,15 +41,15 @@ body.dark .dsx-d { display: inline; }
 .dsx-row__value { text-align: right; max-width: 240px; }
 .dsx-row__value span { text-overflow: ellipsis; overflow: hidden; }
 .dsx-chip { background: linear-gradient(var(--l), var(--l)), var(--sl); width: 32px; height: 32px; box-shadow: inset 0 0 0 1px var(--card-stroke); border-radius: 8px; place-items: center; font-size: 14px; font-weight: 500; display: grid; }
-body.dark .dsx-chip { background: linear-gradient(var(--d), var(--d)), var(--sd); }
+body.catalog-dark .dsx-chip { background: linear-gradient(var(--d), var(--d)), var(--sd); }
 .dsx-chip:is([data-kind="text"], [data-kind="edge"], [data-kind="on"]) { background: var(--sl); color: var(--l); }
-body.dark .dsx-chip:is([data-kind="text"], [data-kind="edge"], [data-kind="on"]) { background: var(--sd); color: var(--d); }
+body.catalog-dark .dsx-chip:is([data-kind="text"], [data-kind="edge"], [data-kind="on"]) { background: var(--sd); color: var(--d); }
 .dsx-chip[data-kind="edge"] { box-shadow: 0px 0px 0px 1.5px inset; }
 .dsx-type { letter-spacing: -0.02em; color: var(--text); font-size: 22px; font-weight: 500; }
 .dsx-type--mono { letter-spacing: 0px; font-size: 17px; font-weight: 400; }
 .dsx-corner { border-top: 2px solid var(--dsx-corner); border-left: 2px solid var(--dsx-corner); width: 28px; height: 28px; margin: 12px 0px 0px 12px; }
 .dsx-lift { background: var(--sl); width: 30px; height: 24px; box-shadow: var(--l); border-radius: 7px; }
-body.dark .dsx-lift { background: var(--sd); box-shadow: var(--d); }
+body.catalog-dark .dsx-lift { background: var(--sd); box-shadow: var(--d); }
 .dsx-cards { grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 10px; margin-bottom: 32px; display: grid; }
 .dsx-card { background: var(--row-stripe); border-radius: 12px; padding: 2px; display: grid; }
 .dsx-card__name { transition: background-color 0.15s; }
@@ -60,14 +60,14 @@ body.dark .dsx-lift { background: var(--sd); box-shadow: var(--d); }
 .dsx-card__name span { color: var(--text-subtle); font-weight: 400; }
 .dsx-art-colors { gap: 4px; display: flex; }
 .dsx-art-colors span { background: var(--l); border-radius: 50%; width: 18px; height: 18px; }
-body.dark .dsx-art-colors span { background: var(--d); }
+body.catalog-dark .dsx-art-colors span { background: var(--d); }
 .dsx-art-type { letter-spacing: -0.02em; color: var(--text); align-items: baseline; gap: 6px; font-size: 26px; font-weight: 500; display: flex; }
 .dsx-art-type span + span { letter-spacing: 0px; color: var(--text-muted); font-size: 19px; font-weight: 400; }
 .dsx-art-radius { gap: 8px; display: flex; }
 .dsx-art-radius span { border-top: 2px solid var(--dsx-corner); border-left: 2px solid var(--dsx-corner); width: 20px; height: 20px; }
 .dsx-art-shadows { gap: 10px; display: flex; }
 .dsx-art-shadows span { background: var(--sl); width: 30px; height: 22px; box-shadow: var(--l); border-radius: 6px; }
-body.dark .dsx-art-shadows span { background: var(--sd); box-shadow: var(--d); }
+body.catalog-dark .dsx-art-shadows span { background: var(--sd); box-shadow: var(--d); }
 .dsx-art-space { align-items: center; gap: 5px; display: flex; }
 .dsx-art-space span { background: color-mix(in srgb, var(--text) 7%, transparent); height: 18px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 22%, transparent); border-radius: 2px; }
 .dsx-art-icons { color: var(--text-muted); align-items: center; gap: 10px; display: flex; }
@@ -101,7 +101,7 @@ body.dark .dsx-art-shadows span { background: var(--sd); box-shadow: var(--d); }
 .dsx-tip:hover { transform: translateY(-2px); }
 .dsx-tip::before { content: ""; position: absolute; inset: -3px 0px; }
 .dsx-tip::after { content: attr(data-tip-l); z-index: 1; background: var(--text); font-family: var(--font-sans); letter-spacing: 0px; color: var(--bg); white-space: nowrap; opacity: 0; pointer-events: none; border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 500; line-height: 16px; transition: opacity 0.14s, transform 0.16s; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translate(-50%, 3px); }
-body.dark .dsx-tip::after { content: attr(data-tip-d); }
+body.catalog-dark .dsx-tip::after { content: attr(data-tip-d); }
 .dsx-tip:hover::after { opacity: 1; transform: translate(-50%); }
 @media (prefers-reduced-motion: reduce) {
   .dsx-tip, .dsx-tip::after { transition: none; }
@@ -155,12 +155,12 @@ body.dark .dsx-tip::after { content: attr(data-tip-d); }
 .dsx-glyph { color: var(--text); }
 .dsx-glyph[data-tone="muted"] { color: var(--text-muted); }
 .dsx-glyph[data-tone="warning"] { color: rgb(178, 94, 0); }
-body.dark .dsx-glyph[data-tone="warning"] { color: rgb(255, 179, 92); }
+body.catalog-dark .dsx-glyph[data-tone="warning"] { color: rgb(255, 179, 92); }
 @media (width <= 640px) {
   .dsx-icons { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
 }
 .dsx-mark { --dsx-mark: #0060e2c7; flex: 0 0 auto; grid-template-columns: repeat(3, 3px); grid-auto-rows: 3px; place-content: center; gap: 1.5px; width: 16px; height: 16px; display: grid; }
-body.dark .dsx-mark { --dsx-mark: #4d8dffd9; }
+body.catalog-dark .dsx-mark { --dsx-mark: #4d8dffd9; }
 .dsx-mark i { background: var(--dsx-mark); opacity: 0; border-radius: 0.75px; }
 .dsx-mark i[data-on] { opacity: 1; }
 .dsx-mark[data-full] i { background: var(--text); }

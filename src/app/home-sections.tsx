@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { InspectAgentCard } from "../catalog/code/illustrations/inspect-agent-card";
 import { InspectComposer } from "../catalog/code/illustrations/inspect-composer";
+import { useCatalogTheme } from "./catalog-theme";
 import { copyText } from "./clipboard";
 import { Icon } from "./icons";
 
@@ -31,16 +32,17 @@ export function GitHubStars() {
 }
 
 export function HomeHero() {
+  const { light } = useCatalogTheme();
   return (
     <section className={`home-hero px-5 pt-20 pb-28 text-center sm:pt-28 sm:pb-36`}>
       <div aria-hidden="true" className={`home-glow home-glowLeft`} />
       <div aria-hidden="true" className={`home-glow home-glowRight`} />
 
       <div className="relative mx-auto flex w-fit max-w-[620px] flex-col items-center">
-        <div aria-hidden="true" className="home-sidePreview home-sideLeft hidden xl:block">
+        <div aria-hidden="true" className={`home-sidePreview home-sideLeft hidden xl:block ${light ? "" : "dark"}`}>
           <InspectComposer />
         </div>
-        <div aria-hidden="true" className="home-sidePreview home-sideRight hidden xl:block">
+        <div aria-hidden="true" className={`home-sidePreview home-sideRight hidden xl:block ${light ? "" : "dark"}`}>
           <InspectAgentCard />
         </div>
         <a href={githubUrl} className={`home-rise inline-flex items-center gap-0 rounded-full border border-line bg-surface p-0.5 text-xs hover:border-accent/40 focus-visible:outline-2 focus-visible:outline-accent`}>

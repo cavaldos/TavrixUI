@@ -8,8 +8,8 @@ import { Icon } from "./icons";
 
 export const statusButtonStyle: Record<ItemStatus, string> = {
   waiting: "border-line text-muted aria-pressed:bg-raised aria-pressed:text-ink",
-  pending: "border-amber-500/25 text-amber-700 aria-pressed:bg-amber-500/10 dark:text-amber-300",
-  ready: "border-emerald-500/25 text-emerald-700 aria-pressed:bg-emerald-500/10 dark:text-emerald-300",
+  pending: "border-amber-500/25 aria-pressed:bg-amber-500/10 text-[color:light-dark(var(--color-amber-700),var(--color-amber-300))]",
+  ready: "border-emerald-500/25 aria-pressed:bg-emerald-500/10 text-[color:light-dark(var(--color-emerald-700),var(--color-emerald-300))]",
   done: "border-accent/25 text-accent aria-pressed:bg-accent/10",
 };
 const focus = "focus-visible:outline-2 focus-visible:outline-accent";
