@@ -24,7 +24,13 @@ export type CatalogItem = {
 
 const demoDescriptions: Record<string, string> = {
   "screens/agent-activity": "What your agent did in your apps, who approved it, and what can still be undone.",
+  "screens/agent-memory": "What your agent knows about you and your work – grouped by where it applies, with where each came from and was used; what it picks up on its own waits for your OK.",
+  "screens/agent-orchestration": "A live multi-agent run as a tree on a canvas – watch work flow to the running agents, follow every call in the trace below and open an agent for its tasks, context and cost",
+  "screens/agent-run-detail": "One agent run, step by step – thinking, tool calls, sub-agents and failures as bars on one time axis, with time, cost and tokens on top and what went in and out of each step",
+  "screens/agent-inbox-board": "Every background task your agents work on, as a board – Needs you, Running, Done – with cards that open on the right to approve, retry or open.",
   "screens/agents": "Your team of agents in one place: their roles, status, runs, and permissions.",
+  "screens/agent-permissions": "What your agent – and every agent it starts – may do without asking you first: pick how autonomous it is, review each app's actions and set the red lines.",
+  "screens/inbox": "What your orchestrator needs from you, one question at a time – pick an option, a variant or approve, send it in a keystroke and the next one glides in.",
   "blocks/run-inspector": "Inspect a live agent run, its costs, timings, calls and errors.",
   "blocks/task-board": "A Kanban board with search, labels, drag and drop, and editable task details.",
   "blocks/pricing-plans": "Compare plans, switch billing periods and expand the details for each tier.",
@@ -42,6 +48,7 @@ const demoDescriptions: Record<string, string> = {
   "components/empty-state": "What a list, table or panel shows while it has nothing yet – an icon on a soft tile, a title, one line and a button for the first step, framed or bare.",
   "components/filter-menu": "Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control.",
   "components/decision-inbox": "Open decisions with two quick answers each – answered ones confirm and fold away.",
+  "components/agent-branches": "One agent run that forks into sub-agents and joins back, drawn like a git graph – lanes curve out in their own colour, work runs in parallel, the lead waits at the join",
   "components/agent-checkpoints": "A run shown as rewindable checkpoints, with new attempts branching off earlier steps.",
   "components/agent-crew": "A live tree of agents showing their work, context usage, and handoffs between cards.",
   "components/agent-cursors": "Agents working in a document like teammates in a multiplayer editor – live pointers with names, suggestions typed letter by letter and comments beside the page.",

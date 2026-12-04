@@ -1,0 +1,7 @@
+/* Adapted from Affect UI (demo.css), MIT. See /catalog/AFFECTUI-LICENSE.txt. */
+.tw-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 820px);
+  justify-content: center;
+  width: 100%;
+}
