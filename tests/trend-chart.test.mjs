@@ -19,7 +19,9 @@ test("chart axis rounds up to a readable bound", () => {
   assert.equal(niceMax(0), 1);
   assert.equal(niceMax(435), 500);
   assert.equal(niceMax(581), 600);
-  assert.equal(niceMax(1200), 2000);
+  // Upstream rounds half the value to a 1–1.5–2–2.5–3–4–5–6–8–10 step and doubles it, so 1200 stays 1200
+  assert.equal(niceMax(1200), 1200);
+  assert.equal(niceMax(1250), 1600);
 });
 
 test("preview periods contain synchronized chart values", () => {
