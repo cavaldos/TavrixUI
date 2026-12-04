@@ -224,7 +224,7 @@ const at = (hours: number, minutes: number, dayOffset = 0): number => {
   date.setHours(hours, minutes, 0, 0);
   return date.getTime();
 };
-const recurringRuns = (hours: number, minutes: number, keep = () => true, past = 1, future = 4): number[] => {
+const recurringRuns = (hours: number, minutes: number, keep: (day: number) => boolean = () => true, past = 1, future = 4): number[] => {
   const found: number[] = [];
   for (let day = -7; day <= 14 && found.filter(t => t > Date.now()).length < future; day++) {
     const time = at(hours, minutes, day);
@@ -467,7 +467,7 @@ const initials = (name: string) =>
 
 /* ------------------------------------------- primitives: skeleton / empty -- */
 
-function Skeleton({ width = "100%", height = 12, radius, className }: { width?: number | string; height?: number; radius?: number | string; className?: string }) {
+function Skeleton({ width = "100%", height = 12, radius, className }: { width?: number | string; height?: number | string; radius?: number | string; className?: string }) {
   return createElement("span", {
     className: ["ui-sklc", className].filter(Boolean).join(" "),
     style: { width, height, borderRadius: radius },
@@ -475,7 +475,7 @@ function Skeleton({ width = "100%", height = 12, radius, className }: { width?: 
   });
 }
 
-function Loading({ label = "Loading", className, children }: { label?: string; className?: string; children: ReactNode }) {
+function Loading({ label = "Loading", className, children }: { label?: string; className?: string; children?: ReactNode }) {
   return createElement(
     "div",
     { className: ["ui-as-loading", className].filter(Boolean).join(" "), role: "status", "aria-busy": "true", "aria-label": label },
@@ -737,7 +737,7 @@ function Resizer({ edge, label, value, min, max, onChange, onDrag, root }: {
 /* ------------------------------------------------- workbench app shell -- */
 
 function AppScreen({ children, active, nav, groups, workspace = "Acme", workspaceMeta, user = { name: "Alex Morgan" }, workArea, panelTitle = "Workspace", panelWidth, onNavigate, className }: {
-  children: ReactNode;
+  children?: ReactNode;
   active?: string;
   nav?: SideItem[];
   groups?: SideGroup[];
@@ -762,8 +762,8 @@ function AppScreen({ children, active, nav, groups, workspace = "Acme", workspac
   const [panelOpen, setPanelOpen] = useState(true);
   const area = isWorkArea(workArea) ? workArea : null;
   const ws = useMemo(
-    () => (area ? area : workArea ? { state: { tabs: [{ id: "panel", title: panelTitle }], active: "panel", ...emptyStateWork() } } : null),
-    [area, workArea, panelTitle],
+    () => (area ? area : workArea ? { state: emptyStateWork() } : null),
+    [area, workArea],
   );
   const wsState = area?.state ?? (ws as WorkArea | null)?.state ?? null;
   useEffect(() => {
@@ -1400,7 +1400,7 @@ function ScheduleRow({ schedule, next, now, labels, selected, onOpen, onPause }:
       createElement(
         "span",
         { className: "ui-ags-row__last" },
-        lastLabel &&
+        last && lastLabel &&
           createElement("span", { className: "ui-ags-badge", "data-outcome": last.outcome }, lastLabel),
       ),
       createElement("span", {
@@ -1714,7 +1714,8 @@ function AgentSchedules({
   const moveFocus = (step: number) => {
     const buttons = rowButtons();
     if (!buttons.length) return;
-    const at = buttons.indexOf(document.activeElement);
+    const activeElement = document.activeElement;
+    const at = activeElement ? buttons.indexOf(activeElement) : -1;
     const next = at < 0
       ? (buttons.find(button => (button as HTMLElement).dataset.id === selected) ?? buttons[0])
       : buttons[Math.min(buttons.length - 1, Math.max(0, at + step))];
