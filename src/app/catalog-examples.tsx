@@ -2,7 +2,15 @@
 
 import { type ReactNode } from "react";
 import AgentActivity from "../catalog/code/screens/agent-activity";
+import AgentMemory from "../catalog/code/screens/agent-memory";
+import AgentOrchestration from "../catalog/code/screens/agent-orchestration";
+import AgentRunDetail from "../catalog/code/screens/agent-run-detail";
+import AgentInboxBoard from "../catalog/code/screens/agent-inbox-board";
 import Agents from "../catalog/code/screens/agents";
+import InboxScreen from "../catalog/code/screens/inbox";
+import AgentSchedules from "../catalog/code/screens/agent-schedules";
+import AgentAnalytics from "../catalog/code/screens/agent-analytics";
+import AgentPermissions from "../catalog/code/screens/agent-permissions";
 import { LogoMarqueeDemo } from "../catalog/code/blocks/logo-marquee/demo";
 import TestimonialWallDemo from "../catalog/code/blocks/testimonial-wall/demo";
 import PricingPlansDemo from "../catalog/code/blocks/pricing-plans/demo";
@@ -19,6 +27,7 @@ import MetricsDashboardDemo from "../catalog/code/blocks/metrics-dashboard/demo"
 import MissionControlDemo from "../catalog/code/blocks/mission-control/demo";
 import RevenueChatDemo from "../catalog/code/blocks/revenue-chat/demo";
 import MissionTimelineDemo from "../catalog/code/blocks/mission-timeline/demo";
+import AgentBranchesDemo from "../catalog/code/components/agent-branches/demo";
 import { AgentCheckpoints } from "../catalog/code/components/agent-checkpoints";
 import { AgentCrew } from "../catalog/code/components/agent-crew";
 import AgentCursorsDemo from "../catalog/code/components/agent-cursors/demo";
@@ -132,7 +141,7 @@ import { SwitchDemo } from "../catalog/code/components/switch/demo";
 import TagInputDemo from "../catalog/code/components/tag-input/demo";
 import TextAreaDemo from "../catalog/code/components/text-area/demo";
 import { TextFieldDemo } from "../catalog/code/components/text-field/demo";
-import { ThinkingLoader } from "../catalog/code/components/thinking-loader";
+import { ThinkingLoaderDemo } from "../catalog/code/components/thinking-loader/demo";
 import TimePickerDemo from "../catalog/code/components/time-picker/demo";
 import TipsPanelDemo from "../catalog/code/components/tips-panel/demo";
 import { ToggleGroupDemo } from "../catalog/code/components/toggle-group/demo";
@@ -172,8 +181,8 @@ import { TokenBudgetDemo } from "../catalog/code/components/token-budget/demo";
 import TokenFlowDemo from "../catalog/code/components/token-flow/demo";
 import ToolAccessMapDemo from "../catalog/code/components/tool-access-map/demo";
 import { ToolActivityDemo } from "../catalog/code/components/tool-activity/demo";
-import { ToolCallsNetwork } from "../catalog/code/components/tool-calls-network";
-import { TraceWaterfall } from "../catalog/code/components/trace-waterfall";
+import { ToolCallsNetworkDemo } from "../catalog/code/components/tool-calls-network/demo";
+import TraceWaterfallDemo from "../catalog/code/components/trace-waterfall/demo";
 import TrendChartDemo from "../catalog/code/components/trend-chart/demo";
 import { UsageMeter } from "../catalog/code/components/usage-meter";
 import { VoiceSessionDemo } from "../catalog/code/components/voice-session/demo";
@@ -226,6 +235,7 @@ const avatar = "/catalog/demo-avatar.svg";
 const examples: Record<string, ReactNode> = {
   "blocks/mission-control": <MissionControlDemo />,
   "blocks/mission-timeline": <MissionTimelineDemo />,
+  "components/agent-branches": <AgentBranchesDemo />,
   "components/agent-checkpoints": <AgentCheckpoints />,
   "components/agent-cursors": <AgentCursorsDemo />,
   "components/agent-finder": <AgentFinderDemo />,
@@ -311,7 +321,15 @@ const examples: Record<string, ReactNode> = {
   "blocks/task-board": <TaskBoardDemo />,
   "blocks/run-inspector": <RunInspectorDemo />,
   "screens/agent-activity": <AgentActivity />,
+  "screens/agent-memory": <AgentMemory />,
+  "screens/agent-orchestration": <AgentOrchestration />,
+  "screens/agent-run-detail": <AgentRunDetail />,
+  "screens/agent-inbox-board": <AgentInboxBoard />,
   "screens/agents": <Agents />,
+  "screens/inbox": <InboxScreen />,
+  "screens/agent-schedules": <AgentSchedules />,
+  "screens/agent-analytics": <AgentAnalytics />,
+  "screens/agent-permissions": <AgentPermissions />,
   "components/avatar": <AvatarDemo />,
   "components/badge": <BadgeDemo />,
   "components/breadcrumb": <BreadcrumbDemo />,
@@ -356,7 +374,7 @@ const examples: Record<string, ReactNode> = {
   "components/tag-input": <TagInputDemo />,
   "components/text-area": <TextAreaDemo />,
   "components/text-field": <TextFieldDemo />,
-  "components/thinking-loader": <ThinkingLoader phases={["Comparing pricing", "Reading sources", "Preparing answer"]} loop />,
+  "components/thinking-loader": <ThinkingLoaderDemo />,
   "components/time-picker": <TimePickerDemo />,
   "components/tips-panel": <TipsPanelDemo />,
   "components/toggle-group": <ToggleGroupDemo />,
@@ -387,7 +405,7 @@ const examples: Record<string, ReactNode> = {
   "components/run-transit": <RunTransitDemo />,
   "components/run-window": <RunWindowDemo />,
   "components/running-now": <RunningNowDemo />,
-  "components/scheduled-runs": <ScheduledRuns autoRun />,
+  "components/scheduled-runs": <ScheduledRuns autoRun now={{ day: 0, session: 1 }} />,
   "components/setup-guide": <SetupGuideDemo />,
   "components/stat-card": <StatCardDemo />,
   "components/stepper-form": <StepperForm submitLabel="Create workspace" />,
@@ -396,8 +414,8 @@ const examples: Record<string, ReactNode> = {
   "components/token-flow": <TokenFlowDemo />,
   "components/tool-access-map": <ToolAccessMapDemo />,
   "components/tool-activity": <ToolActivityDemo />,
-  "components/tool-calls-network": <ToolCallsNetwork />,
-  "components/trace-waterfall": <TraceWaterfall />,
+  "components/tool-calls-network": <ToolCallsNetworkDemo />,
+  "components/trace-waterfall": <TraceWaterfallDemo />,
   "components/trend-chart": <TrendChartDemo />,
   "components/usage-meter": <UsageMeter />,
   "components/voice-session": <VoiceSessionDemo />,
